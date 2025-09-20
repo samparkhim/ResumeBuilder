@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResumePro - Build Your Resume</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="logo"><i class="fa-regular fa-file-lines"></i> <strong>ResumePro</strong></div>
+    <nav>
+      <a href="#app">App</a>
+      <a href="#examples">Examples</a>
+      <a href="#templates">Templates</a>
+      <a href="#coverletter">Cover Letter</a>
+      <a href="#careercenter">Career Center</a>
+      <a href="#account">My Account</a>
+      <button class="cta" onclick="scrollToBuilder()">Build Resume</button>
+      <button class="toggle-dark" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    </nav>
+  </header>
+
+  <section class="hero" id="app">
+    <div class="hero-content">
+      <h1>Create Your Resume in Minutes</h1>
+      <p>Pick a template, fill your details, and download it instantly.</p>
+      <div class="buttons">
+        <button onclick="scrollToBuilder()">Start Building</button>
+        <button onclick="loadResume()">Import Saved</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://via.placeholder.com/300x400?text=Resume+Preview" alt="Resume Preview" />
+    </div>
+  </section>
+
+  <section class="builder" id="builder">
+    <h2>Resume Builder</h2>
+
+    <!-- Profile Photo Upload -->
+    <label>Profile Photo</label>
+    <input type="file" id="photoInput" accept="image/*" />
+    <div id="photoPreview" style="margin-bottom: 15px;"></div>
+
+    <label>Full Name</label>
+    <input type="text" id="name" />
+
+    <label>Email</label>
+    <input type="email" id="email" />
+
+    <label>Phone</label>
+    <input type="text" id="phone" />
+
+    <label>Summary <small id="summaryCount">(0 words)</small></label>
+    <textarea id="summary" rows="3"></textarea>
+
+    <label>Education</label>
+    <textarea id="education" rows="3"></textarea>
+
+    <label>Experience</label>
+    <textarea id="experience" rows="3"></textarea>
+
+    <label>Skills (comma separated)</label>
+    <input type="text" id="skills" />
+
+    <label>Projects</label>
+    <textarea id="projects" rows="3"></textarea>
+
+    <label>Certifications</label>
+    <textarea id="certifications" rows="3"></textarea>
+
+    <label>Languages</label>
+    <input type="text" id="languages" placeholder="e.g. English, Spanish, French" />
+
+    <label>Hobbies & Interests</label>
+    <input type="text" id="hobbies" placeholder="e.g. Photography, Reading" />
+
+    <label>Theme</label>
+    <select id="theme" onchange="changeTheme()">
+      <option value="classic">Classic</option>
+      <option value="modern">Modern</option>
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+      <option value="elegant">Elegant</option>
+      <option value="creative">Creative</option>
+      <option value="corporate">Corporate</option>
+    </select>
+
+    <div class="action-buttons">
+      <button onclick="generateResume()">Generate</button>
+      <button onclick="saveResume()">Save</button>
+      <button onclick="downloadPDF()">Download PDF</button>
+      <button onclick="window.print()">Print</button>
+      <button onclick="clearSavedResume()">Clear</button>
+      <button onclick="exportJSON()">Export JSON</button>
+      <button onclick="importJSON()">Import JSON</button>
+      <input type="file" id="importFile" style="display:none;" accept="application/json" onchange="handleImportFile(event)" />
+      <button onclick="openPrintPreview()">Print Preview</button>
+    </div>
+
+    <div class="resume classic" id="resume"></div>
+  </section>
+  
+  <!-- Extra informational sections -->
+  <section id="examples" class="page-section">
+    <h2>Examples</h2>
+    <p>Explore sample resumes for inspiration.</p>
+  </section>
+  <section id="templates" class="page-section">
+    <h2>Templates</h2>
+    <p>Choose from multiple design themes.</p>
+  </section>
+  <section id="coverletter" class="page-section">
+    <h2>Cover Letter</h2>
+    <p>Write personalized cover letters with ease.</p>
+  </section>
+  <section id="careercenter" class="page-section">
+    <h2>Career Center</h2>
+    <p>Get expert advice on career growth.</p>
+  </section>
+  <section id="account" class="page-section">
+    <h2>My Account</h2>
+    <p>Manage saved resumes and personal info.</p>
+  </section>
+
+  <!-- Print Preview Modal -->
+  <div id="printPreviewModal" class="modal" style="display:none;">
+    <div class="modal-content" style="max-width:700px; padding:20px;">
+      <span class="close" onclick="closePrintPreview()">&times;</span>
+      <h2>Print Preview</h2>
+      <div id="printPreviewContent" style="border:1px solid #ccc; padding:10px; background:white;"></div>
+      <button onclick="printResume()">Print</button>
+      <button onclick="downloadPDF()">Download PDF</button>
+    </div>
+  </div>
+
+</body>
+</html>
